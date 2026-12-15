@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Survival Guide | About</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">Campus Survival &#127891;</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="teacher.html">Our Teacher</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="about">
+      <div>
+        <h2>Welcome to the Campus Survival Guide</h2>
+        <p>University is not just lectures and exams. It is group projects where one person does all the work, and quizzes announced "tomorrow".</p>
+        <p>This website collects tips and hard-earned wisdom so new students don't suffer alone. &#129309;</p>
+        <p><strong>Made by: Abdullah Saghir &mdash; BSCS</strong></p>
+
+        <div class="page-actions">
+          <a href="teacher.html" class="btn">Go to Teacher Overview &rarr;</a>
+          <a href="index.html" class="btn btn-secondary">Back to Home</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Quick Question / Feedback Form</h3>
+        <form class="teacher-form" action="#" method="post">
+          <label for="about-student-name">Student Name</label>
+          <input type="text" id="about-student-name" name="student_name" placeholder="Enter your name" required>
+
+          <label for="about-student-email">Email Address</label>
+          <input type="email" id="about-student-email" name="student_email" placeholder="Enter your email" required>
+
+          <label for="about-topic-select">Topic</label>
+          <select id="about-topic-select" name="topic">
+            <option value="html">HTML &amp; CSS Lab</option>
+            <option value="assignment">Assignment Query</option>
+            <option value="feedback">Course Feedback</option>
+          </select>
+
+          <label for="about-student-msg">Message</label>
+          <textarea id="about-student-msg" name="message" rows="3" placeholder="Write your message here..."></textarea>
+
+          <div class="page-actions">
+            <button type="submit" class="btn">Submit Message</button>
+            <button type="reset" class="btn btn-secondary">Clear</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <h2>Campus Survival &#127891;</h2>
+    <p>Study hard. Sleep less. Chai more.</p>
+    <p>Made by: Abdullah Saghir (BSCS) &mdash; Submitted to: <a href="teacher.html">Sir Rana Mubeen Tariq</a></p>
+    <p>&copy; 2026 Campus Survival Guide</p>
+  </footer>
+
+  <a href="#about" class="to-top" aria-label="Back to top">&uarr;</a>
+
+  <link rel="stylesheet" href="style.css">
+</body>
+</html>

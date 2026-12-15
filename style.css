@@ -1,0 +1,683 @@
+/* CAMPUS SURVIVAL GUIDE - style.css
+   Look: deep teal + mint glow, yellow sticky-note accent
+   Fonts: Fredoka (headings) + Poppins (text) */
+
+
+/* ---------- 1. COLOURS & BASIC SETUP ---------- */
+
+/* Colours are saved here once, then reused with var(--name) */
+:root {
+  --dark:   #062e2f;
+  --darker: #031b1c;
+  --teal:   #14b8a6;
+  --mint:   #5eead4;
+  --yellow: #fde047;
+  --text:   #0b3b3c;
+  --muted:  #4d7c7b;
+  --border: #b6e6df;
+  --light:  #dff5f2;
+  --page:   #f2fbfa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;   /* smooth scrolling when a menu link is clicked */
+  scroll-padding-top: 70px;  /* keeps titles from hiding behind the sticky menu */
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--page);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, .logo {
+  font-family: 'Fredoka', sans-serif;
+}
+
+
+/* ---------- 2. SHARED PIECES ---------- */
+
+section {
+  padding: 85px 7%;
+}
+
+/* Two section colours: dark teal and light teal */
+.dark-section {
+  background: linear-gradient(135deg, var(--dark), #0f4c4a);
+  color: white;
+}
+.light-section {
+  background: var(--light);
+}
+
+/* Title + short line at the top of every section */
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+.section-title h2 {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+.section-title p {
+  color: var(--muted);
+}
+.dark-section .section-title p {
+  color: #a7d8d2;
+}
+.sub-title {
+  margin-top: 60px;
+}
+.sub-title h3 {
+  font-size: 28px;
+}
+
+/* Glowing button */
+.btn {
+  display: inline-block;
+  padding: 13px 30px;
+  background: var(--teal);
+  color: white;
+  text-decoration: none;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  font: 500 15px 'Poppins', sans-serif;
+  box-shadow: 0 0 18px rgba(20, 184, 166, 0.55);
+  transition: 0.3s;
+}
+.btn:hover {
+  background: #0d9488;
+  transform: translateY(-3px);
+}
+
+/* White card, and the grid that arranges cards in rows */
+.card {
+  display: block;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  color: inherit;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(20, 184, 166, 0.35);
+}
+.card h3 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+.card p {
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 1050px;
+  margin: 0 auto 30px;
+}
+
+/* Small helpers */
+.center { text-align: center; }
+.small  { font-size: 13px; color: var(--muted); }
+.quote  { font: 500 20px 'Fredoka', sans-serif; text-align: center; color: var(--text); }
+
+
+/* ---------- 3. NAVIGATION ---------- */
+
+nav {
+  position: sticky;      /* stays at the top while scrolling */
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 7%;
+  background: var(--darker);
+}
+
+.logo {
+  font-size: 26px;
+  color: var(--mint);
+  text-shadow: 0 0 12px rgba(94, 234, 212, 0.7);
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+.nav-links a {
+  color: #e6fffb;
+  text-decoration: none;
+  font-size: 14px;
+}
+.nav-links a:hover {
+  color: var(--mint);
+}
+
+/* ---------- 4. HERO ---------- */
+
+.hero {
+  min-height: 90vh;
+  padding: 120px 20px;
+  text-align: center;
+  color: white;
+  background: radial-gradient(circle at 75% 30%, #115e59 0%, var(--dark) 55%, var(--darker) 100%);
+}
+
+.hero .tag {
+  display: inline-block;
+  background: var(--yellow);
+  color: #3b3200;
+  padding: 5px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  transform: rotate(-3deg);
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 78px);
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+.hero h1 span {
+  color: var(--mint);
+  text-shadow: 0 0 25px rgba(94, 234, 212, 0.8);
+}
+
+.hero p {
+  max-width: 620px;
+  margin: 0 auto 32px;
+  font-size: 17px;
+  color: #c7f5ee;
+}
+
+/* The four number boxes */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 55px;
+}
+.stat {
+  min-width: 150px;
+  padding: 16px 22px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  border-radius: 14px;
+}
+.stat b {
+  display: block;
+  font: 600 30px 'Fredoka', sans-serif;
+  color: var(--mint);
+}
+.stat small {
+  font-size: 13px;
+  color: #a7d8d2;
+}
+
+
+/* ---------- 5. TEAM ---------- */
+
+.team {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto 30px;
+}
+
+.member {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px 18px;
+  text-align: center;
+  transition: 0.3s;
+}
+.member:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(20, 184, 166, 0.35);
+}
+.member img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  object-position: center 15%;
+  border-radius: 50%;
+  border: 4px solid var(--teal);
+  box-shadow: 0 0 20px rgba(20, 184, 166, 0.4);
+  margin-bottom: 12px;
+}
+.member h3 { font-size: 21px; }
+.member p  { font-size: 14.5px; color: var(--muted); }
+
+/* Middle card is a little bigger */
+.member.main {
+  padding: 34px 20px;
+}
+.member.main img {
+  width: 190px;
+  height: 190px;
+}
+
+/* Campus photo under the team */
+.university {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+.university img {
+  width: 100%;
+  border: 4px solid var(--teal);
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(20, 184, 166, 0.35);
+}
+.university p {
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+
+/* ---------- 6. ABOUT ---------- */
+
+.about {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+.about h2 {
+  font-size: 38px;
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+.about p {
+  color: #3f6e6d;
+  margin-bottom: 16px;
+}
+
+/* Yellow sticky note, tilted a little */
+.note {
+  background: #fef9c3;
+  border-left: 5px solid #facc15;
+  border-radius: 8px;
+  padding: 22px;
+  transform: rotate(1.5deg);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+.note h3 { margin-bottom: 10px; }
+.note li { margin: 6px 0 6px 18px; }
+
+
+/* ---------- 7. TEACHER ---------- */
+
+.teacher {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 45px;
+  align-items: center;
+  max-width: 1050px;
+  margin: auto;
+}
+
+.teacher-photo {
+  position: relative;
+}
+.teacher-photo img {
+  display: block;
+  width: 100%;
+  border: 3px solid var(--mint);
+  border-radius: 16px;
+  box-shadow: 0 0 35px rgba(94, 234, 212, 0.45);
+}
+.teacher-photo .badge {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--yellow);
+  color: #3b3200;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.teacher h3 {
+  font-size: 36px;
+  line-height: 1.1;
+  color: var(--mint);
+  margin-bottom: 6px;
+}
+.teacher .role {
+  color: #a7d8d2;
+  margin-bottom: 18px;
+}
+.teacher p {
+  color: #d5f7f2;
+  margin-bottom: 14px;
+}
+.teacher h4 {
+  font-size: 24px;
+  margin-top: 26px;
+}
+
+/* Little rounded info boxes */
+.facts {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  list-style: none;
+}
+.facts li {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(94, 234, 212, 0.3);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14.5px;
+}
+.facts-small {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+
+/* ---------- 8. TIPS & CHECKLIST ---------- */
+
+.tip {
+  padding: 28px 22px;
+}
+.tip:hover {
+  border-color: var(--teal);
+}
+.tip .icon {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+.tip h3 {
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+.level {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #0f766e;
+  background: #ccfbf1;
+  border-radius: 20px;
+}
+
+/* Checklist: when a box is ticked, the text next to it gets crossed out */
+.checklist {
+  max-width: 420px;
+  margin: 34px auto 0;
+}
+.checklist label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  cursor: pointer;
+}
+.checklist input:checked + span {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+
+/* ---------- 9. HALL OF FAME ---------- */
+
+.fame {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 34px;
+  max-width: 1050px;
+  margin: auto;
+}
+
+/* Photo with a white border, like a printed polaroid */
+.polaroid {
+  background: white;
+  padding: 14px 14px 22px;
+  border-radius: 6px;
+  box-shadow: 0 14px 35px rgba(6, 46, 47, 0.18);
+  transform: rotate(-2deg);
+  transition: 0.35s;
+}
+.polaroid:hover {
+  transform: rotate(0) scale(1.02);
+  box-shadow: 0 0 35px rgba(20, 184, 166, 0.5);
+}
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 4px;
+}
+.polaroid h3 {
+  font-size: 22px;
+  margin: 16px 0 6px;
+}
+.polaroid p {
+  font-size: 14.5px;
+  color: #3f6e6d;
+  margin-bottom: 8px;
+}
+.rating {
+  margin-top: 12px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #0f766e;
+  background: #f0fdfa;
+  border: 1px dashed var(--teal);
+  border-radius: 8px;
+}
+
+
+/* ---------- 10. QUIZ ----------
+   Each answer is a hidden radio button followed by its label.
+   - "input:checked + label" colours the answer you picked.
+   - "#a1:checked ~ #r1" means: when answer 1 is picked, show result 1.
+   No JavaScript needed. */
+
+.quiz {
+  max-width: 640px;
+  margin: auto;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  border-radius: 18px;
+}
+.quiz h3 {
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+.options {
+  display: grid;
+  gap: 12px;
+}
+
+/* Hide the round radio buttons (they are still clickable through the labels) */
+.options input {
+  position: absolute;
+  opacity: 0;
+}
+
+.options label {
+  padding: 14px 18px;
+  color: #e6fffb;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(94, 234, 212, 0.4);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.options label:hover,
+.options input:checked + label {
+  background: var(--teal);
+  color: white;
+  box-shadow: 0 0 18px rgba(45, 212, 191, 0.6);
+}
+.options input:focus-visible + label {
+  outline: 3px solid var(--yellow);   /* shows keyboard focus */
+}
+
+/* Results are hidden until an answer is picked */
+.result {
+  display: none;
+  margin-top: 10px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(94, 234, 212, 0.12);
+  border-radius: 14px;
+}
+.result .emoji { font-size: 60px; }
+.result h4 {
+  font-size: 28px;
+  color: var(--mint);
+  margin: 6px 0 10px;
+}
+.result p { color: #c7f5ee; }
+
+#a1:checked ~ #r1,
+#a2:checked ~ #r2,
+#a3:checked ~ #r3,
+#a4:checked ~ #r4,
+#a5:checked ~ #r5,
+#a6:checked ~ #r6 {
+  display: block;
+}
+
+
+/* ---------- 11. CONTACT & FAQ ---------- */
+
+.contact {
+  max-width: 650px;
+  margin: auto;
+}
+.contact h3 {
+  margin: 34px 0 6px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+input[type="text"],
+input[type="email"],
+textarea,
+select {
+  width: 100%;
+  padding: 14px;
+  font: 16px 'Poppins', sans-serif;
+  color: var(--text);
+  background: white;
+  border: 1px solid #a5ddd5;
+  border-radius: 10px;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 12px rgba(20, 184, 166, 0.35);
+}
+
+/* FAQ boxes use the built-in <details> tag: click to open, click to close */
+details {
+  margin: 10px 0;
+  padding: 12px 16px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+
+/* ---------- 12. FOOTER & BACK-TO-TOP ---------- */
+
+footer {
+  padding: 45px 15px;
+  text-align: center;
+  color: white;
+  background: var(--darker);
+}
+footer h2 {
+  color: var(--mint);
+  margin-bottom: 10px;
+}
+footer p {
+  margin: 7px 0;
+  font-size: 14px;
+  color: #a7d8d2;
+}
+
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 20;
+  width: 46px;
+  height: 46px;
+  line-height: 46px;
+  text-align: center;
+  font-size: 20px;
+  color: white;
+  text-decoration: none;
+  background: var(--teal);
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(20, 184, 166, 0.55);
+}
+
+
+/* ---------- 13. PHONE / SMALL SCREENS ---------- */
+
+/* Tablets and phones: menu links wrap onto rows */
+@media (max-width: 950px) {
+  nav { position: static; flex-direction: column; gap: 10px; }
+  .nav-links { flex-wrap: wrap; justify-content: center; gap: 12px; }
+}
+
+/* Phones: stack everything in one column */
+@media (max-width: 750px) {
+  .team,
+  .about,
+  .teacher,
+  .fame {
+    grid-template-columns: 1fr;
+  }
+  .member.main {
+    order: -1;   /* put the middle person first */
+  }
+  .hero {
+    padding-top: 80px;
+  }
+}
